@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="editorial">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dahomz — Abdulrahman Khalid Al-Mokhalalty</title>
+  <meta name="description" content="Portfolio of Abdulrahman Khalid Al-Mokhalalty (Dahomz) — Digital Marketing, SEO, Web & AI Solutions, Graphic Design, and Branding from Riyadh, Saudi Arabia." />
+
+  <!-- Editorial & Arabic Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400&family=Great+Vibes&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Vertical Left Editorial Rail (matching reference aesthetic) -->
+  <aside class="rail" aria-label="Primary Navigation">
+    <a href="#top" class="rail-sig" title="Back to top">Dahomz</a>
+
+    <nav class="rail-nav">
+      <a href="#start" class="rail-link active">Start</a>
+      <a href="#work" class="rail-link">Work</a>
+      <a href="#services" class="rail-link">Services</a>
+      <a href="#about" class="rail-link">About</a>
+      <a href="#archive" class="rail-link">Archive</a>
+      <a href="#contact" class="rail-link">Contact</a>
+    </nav>
+
+    <button id="themeToggle" class="rail-theme" type="button" aria-label="Toggle Day/Night Mode">
+      Day
+    </button>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="page" id="top">
+
+    <!-- 1. HERO / START -->
+    <section id="start" class="section hero surface-dark">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Riyadh, Saudi Arabia · Available for Freelance &amp; Full-Time</p>
+          <h1 class="display-xl">
+            Marketing.<br />
+            Code. Design.<br />
+            <span class="accent-cream">All One Desk.</span>
+          </h1>
+          <p class="lead">
+            I’m <strong>Abdulrahman Khalid Al-Mokhalalty</strong> — known online as <strong>Dahomz</strong>.
+            Three years blending digital marketing, SEO, web &amp; AI development, graphic design, and
+            content writing into work that looks sharp and actually moves numbers.
+          </p>
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-cream">Explore the work &rarr;</a>
+            <a href="assets/cv.pdf" class="btn btn-outline-cream" download>Download CV</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <span class="stat-num">3+</span>
+              <span class="stat-label">Years Experience</span>
+            </div>
+            <div>
+              <span class="stat-num">150+</span>
+              <span class="stat-label">Custom CVs Built</span>
+            </div>
+            <div>
+              <span class="stat-num">516</span>
+              <span class="stat-label">Volunteer Hours</span>
+            </div>
+            <div>
+              <span class="stat-num">99</span>
+              <span class="stat-label">High School GPA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-portrait-wrap">
+          <div class="portrait-frame">
+            <img
+              src="assets/profile.jpg"
+              alt="Abdulrahman Khalid (Dahomz) portrait"
+              class="portrait-img"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="portrait-fallback">
+              <span class="fallback-monogram">D</span>
+              <span>Put your photo in<br /><code>assets/profile.jpg</code></span>
+            </div>
+            <span class="portrait-caption">Creative Technologist · Marketer · Builder</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE WORK INDEX (Signature Hover Showcase) -->
+    <section id="work" class="section work-section surface-dark">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <p class="eyebrow">Selected Archive · 2023 – 2026</p>
+            <h2 class="display-lg">Selected Work.</h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Filter projects">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="client">Client &amp; Web</button>
+            <button class="filter-btn" data-filter="branding">Logos</button>
+            <button class="filter-btn" data-filter="fun">For Fun</button>
+          </div>
+        </div>
+
+        <div class="work-layout">
+          <ul class="work-list" id="workList">
+            <!-- Populated dynamically by script.js -->
+          </ul>
+
+          <div class="work-preview-sticky">
+            <article class="work-preview-card" id="workPreviewCard">
+              <div class="preview-media" id="previewMedia">
+                <img id="previewImg" src="" alt="Project preview" />
+                <div class="preview-placeholder" id="previewPlaceholder">
+                  <span class="preview-tag-big" id="previewTagBig">WORK</span>
+                  <span class="preview-arabic" dir="auto" id="previewTitleArabic"></span>
+                </div>
+              </div>
+              <div class="preview-meta">
+                <span class="preview-category" id="previewCategory"></span>
+                <h3 class="preview-title" id="previewTitle"></h3>
+                <p class="preview-desc" id="previewDesc"></p>
+                <button class="btn btn-cream btn-sm" id="openModalBtn" type="button">Open full details &rarr;</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="work-cta-bar">
+          <p>Want the full visual gallery of designs, logos &amp; posters? Click any item above to inspect the full case study.</p>
+          <a href="#contact" class="btn btn-outline-cream">Request a similar project &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT / FEATURE STORY (Forest Green Editorial Panel) -->
+    <section id="about" class="section surface-green">
+      <div class="container story-grid">
+        <div class="story-copy">
+          <p class="eyebrow">About Me · The Philosophy</p>
+          <h2 class="display-lg">
+            Earth Without<br />
+            Art Is Just “Eh”.
+          </h2>
+          <p class="story-text">
+            Just a guy who loves making masterpieces — searching for the art of life, keeping things
+            honest, and remembering to smile.
+          </p>
+          <p class="story-text">
+            My personal vision is simple: <em>to be a billionaire in hasanat and win heaven.</em>
+            Everything else — jobs, titles, campaigns, pixels — is just an add-on or a side dish.
+            Still, I treat every side dish like it’s going on the main table.
+          </p>
+          <p class="story-text">
+            I combine creative instincts with technical execution: understanding customer psychology,
+            building fast websites, optimizing SEO, launching Meta/TikTok/Snapchat campaigns, and
+            designing brands people actually remember. Always have happy days :)
+          </p>
+          <div class="lang-chips">
+            <span class="chip">Arabic · Native</span>
+            <span class="chip">English · Professional</span>
+            <span class="chip">Japanese · Beginner</span>
+          </div>
+        </div>
+
+        <div class="story-card surface-dark">
+          <p class="eyebrow">At a Glance</p>
+          <ul class="glance-list">
+            <li>
+              <span class="glance-k">Name</span>
+              <span class="glance-v">Abdulrahman Khalid Al-Mokhalalty</span>
+            </li>
+            <li>
+              <span class="glance-k">Alias</span>
+              <span class="glance-v">Dahomz</span>
+            </li>
+            <li>
+              <span class="glance-k">Base</span>
+              <span class="glance-v">Riyadh, Saudi Arabia</span>
+            </li>
+            <li>
+              <span class="glance-k">Education</span>
+              <span class="glance-v">BBA · University of the People (Expected)</span>
+            </li>
+            <li>
+              <span class="glance-k">Tools</span>
+              <span class="glance-v">Photoshop, Illustrator, Salla, Shopify, Meta Ads, TikTok, Snapchat, Web &amp; AI</span>
+            </li>
+            <li>
+              <span class="glance-k">Notable Work</span>
+              <span class="glance-v">ICE CUBE, JACK &amp; JONES, Origin of Meat, Diriyah Biennale, MBC</span>
+            </li>
+          </ul>
+          <a href="#contact" class="btn btn-cream btn-block">Work with me &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE PROCESS LAB (Inspired by "What Did Meta Hear?") -->
+    <section class="section surface-cream">
+      <div class="container lab-grid">
+        <div>
+          <p class="eyebrow text-dark">The Hybrid Advantage</p>
+          <h2 class="display-lg text-dark">
+            Why Hire One<br />
+            Person For Four<br />
+            Departments?
+          </h2>
+          <p class="body-dark">
+            Click a stage below to see how marketing, customer experience, design, and code
+            connect inside a single project — instead of getting lost in email chains between four freelancers.
+          </p>
+          <div class="lab-steps" role="tablist" aria-label="Workflow steps">
+            <button class="lab-step active" data-step="0">01 · Understand</button>
+            <button class="lab-step" data-step="1">02 · Design</button>
+            <button class="lab-step" data-step="2">03 · Build &amp; Optimize</button>
+            <button class="lab-step" data-step="3">04 · Launch &amp; Support</button>
+          </div>
+        </div>
+
+        <div class="lab-console">
+          <div class="console-header">
+            <span class="dot red"></span>
+            <span class="dot amber"></span>
+            <span class="dot green"></span>
+            <span class="console-label" id="labStageLabel">STAGE 01 — RESEARCH &amp; POSITIONING</span>
+          </div>
+          <div class="console-body">
+            <h3 id="labTitle">Understand the buyer before opening Photoshop.</h3>
+            <p id="labDesc">
+              Marketing psychology, competitor research, and customer questions come first.
+              Whether it’s an e-commerce store on Salla/Shopify or a brand identity, every decision
+              starts with what actually makes the audience stop, trust, and buy.
+            </p>
+            <div class="redacted-bar-row">
+              <span class="mono-label">OUTCOME:</span>
+              <span class="lab-outcome" id="labOutcome">Clear offer · Focused messaging · Less wasted ad spend.</span>
+            </div>
+            <div class="console-tools" id="labTools">
+              <span>Marketing Psychology</span>
+              <span>Customer Insights</span>
+              <span>SEO Keyword Mapping</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HORIZONTAL ACCORDION SERVICES (Inspired by "What Are We Having?") -->
+    <section id="services" class="section surface-dark services-section">
+      <div class="container">
+        <p class="eyebrow">Capabilities · Click any panel</p>
+        <h2 class="display-lg mb-md">What Are We Building?</h2>
+
+        <div class="accordion-panels" id="servicesAccordion">
+          <article class="acc-panel active" data-panel="0">
+            <button class="acc-trigger" type="button" aria-expanded="true">
+              <span class="acc-vert">Marketing &amp; Ads</span>
+            </button>
+            <div class="acc-content">
+              <span class="acc-num">01</span>
+              <h3>Marketing &amp; Campaigns</h3>
+              <p class="acc-kicker">Turn attention into revenue.</p>
+              <p>
+                Planning and executing paid &amp; organic digital campaigns across Meta, TikTok, and Snapchat —
+                backed by sharp copy, social media content creation, and real customer engagement.
+              </p>
+              <a href="#contact" class="btn btn-cream btn-sm">Discuss a campaign &rarr;</a>
+            </div>
+          </article>
+
+          <article class="acc-panel" data-panel="1">
+            <button class="acc-trigger" type="button" aria-expanded="false">
+              <span class="acc-vert">SEO &amp; Stores</span>
+            </button>
+            <div class="acc-content">
+              <span class="acc-num">02</span>
+              <h3>SEO &amp; E-Commerce</h3>
+              <p class="acc-kicker">Be found. Be easy to buy from.</p>
+              <p>
+                Full management for Salla and Shopify stores — products, orders, web content, and customer experience —
+                plus hands-on SEO optimization proven with brands like ICE CUBE.
+              </p>
+              <a href="#contact" class="btn btn-cream btn-sm">Audit my store &rarr;</a>
+            </div>
+          </article>
+
+          <article class="acc-panel" data-panel="2">
+            <button class="acc-trigger" type="button" aria-expanded="false">
+              <span class="acc-num-hidden"></span>
+              <span class="acc-vert">Web &amp; AI</span>
+            </button>
+            <div class="acc-content">
+              <span class="acc-num">03</span>
+              <h3>Web Dev &amp; AI Solutions</h3>
+              <p class="acc-kicker">Fast sites. Smart workflows.</p>
+              <p>
+                Custom websites, portfolios, landing pages, and AI-powered digital solutions tailored
+                to project needs — clean code, mobile-first layout, and basic cybersecurity awareness baked in.
+              </p>
+              <a href="#contact" class="btn btn-cream btn-sm">Build my website &rarr;</a>
+            </div>
+          </article>
+
+          <article class="acc-panel" data-panel="3">
+            <button class="acc-trigger" type="button" aria-expanded="false">
+              <span class="acc-vert">Design &amp; Logos</span>
+            </button>
+            <div class="acc-content">
+              <span class="acc-num">04</span>
+              <h3>Graphic Design &amp; Branding</h3>
+              <p class="acc-kicker">Make it impossible to scroll past.</p>
+              <p>
+                Logos, brand identities, social media campaigns, promotional posters, and photo manipulations
+                crafted in Adobe Photoshop &amp; Illustrator with strong Arabic and English typography.
+              </p>
+              <a href="#work" class="btn btn-cream btn-sm">See designs &rarr;</a>
+            </div>
+          </article>
+
+          <article class="acc-panel" data-panel="4">
+            <button class="acc-trigger" type="button" aria-expanded="false">
+              <span class="acc-vert">Content &amp; CVs</span>
+            </button>
+            <div class="acc-content">
+              <span class="acc-num">05</span>
+              <h3>Content, Presentations &amp; CVs</h3>
+              <p class="acc-kicker">Words that open doors.</p>
+              <p>
+                150+ custom CVs delivered alongside persuasive website copy, pitch decks, and presentations
+                built to communicate clearly and professionally in both Arabic and English.
+              </p>
+              <a href="#contact" class="btn btn-cream btn-sm">Order a CV or deck &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. REDACTED DICTIONARY (Click or hover black bars to reveal!) -->
+    <section class="section surface-cream">
+      <div class="container dict-grid">
+        <div>
+          <p class="eyebrow text-dark">Tap or hover the black bars</p>
+          <h2 class="display-lg text-dark">
+            A Short<br />
+            Dictionary
+          </h2>
+          <p class="body-dark">
+            <em>of Digital Work Honesty.</em> Because good marketing and design shouldn’t hide behind buzzwords.
+          </p>
+        </div>
+
+        <div class="dict-list">
+          <div class="dict-row">
+            <p class="dict-term">“Just make the logo bigger.” <span>request</span></p>
+            <p class="dict-def">1. <span class="redact" tabindex="0">Make the design louder without fixing the message.</span></p>
+          </div>
+          <div class="dict-row">
+            <p class="dict-term">“We’re boosting for awareness.” <span>excuse</span></p>
+            <p class="dict-def">1. <span class="redact" tabindex="0">Nobody clicked the checkout button yet.</span></p>
+          </div>
+          <div class="dict-row">
+            <p class="dict-term">“We need a website ASAP.” <span>brief</span></p>
+            <p class="dict-def">1. <span class="redact" tabindex="0">Give me something fast, sharp, and mobile-ready.</span></p>
+          </div>
+          <div class="dict-row">
+            <p class="dict-term">“Earth without art.” <span>fact</span></p>
+            <p class="dict-def">1. <span class="redact" tabindex="0">Is just “eh”. Never ship boring work.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SPLIT CONTRAST PANEL (Green vs Crimson) -->
+    <section class="split-panel">
+      <div class="split-box surface-green">
+        <p class="eyebrow">Experience Track</p>
+        <h2 class="display-md">Marketing &amp;<br />Tech by Day.</h2>
+        <p>
+          Managing campaigns, optimizing Salla &amp; Shopify stores, improving SEO visibility for ICE CUBE,
+          building web content for JACK &amp; JONES, and shipping custom sites and AI workflows.
+        </p>
+        <a href="#archive" class="text-link">See timeline &rarr;</a>
+      </div>
+      <div class="split-box surface-crimson">
+        <p class="eyebrow">Creative &amp; Community</p>
+        <h2 class="display-md">Design &amp; Impact<br />Always.</h2>
+        <p>
+          Logos, posters, photo manipulations just for the love of craft, event activations with
+          Diriyah Biennale Foundation &amp; MBC, plus 516 volunteer hours across 13 opportunities.
+        </p>
+        <a href="#work" class="text-link">Browse designs &rarr;</a>
+      </div>
+    </section>
+
+    <!-- 8. NUMBERED ARCHIVE: EXPERIENCE, COURSES & MILESTONES -->
+    <section id="archive" class="section surface-cream">
+      <div class="container archive-grid">
+        <div class="archive-sticky">
+          <p class="eyebrow text-dark">Experience · Education · Courses</p>
+          <h2 class="display-lg text-dark">
+            The Paper<br />
+            Trail.
+          </h2>
+          <p class="body-dark">
+            Every role, program, and milestone that shaped how I work today.
+          </p>
+          <a href="assets/cv.pdf" class="btn btn-dark mt-sm" download>Download full CV (PDF) &rarr;</a>
+        </div>
+
+        <ol class="archive-list">
+          <li class="archive-item">
+            <span class="archive-num">01</span>
+            <div>
+              <span class="archive-date">April 2026 – October 2026 · Riyadh</span>
+              <h3>Marketing &amp; Customer Service Specialist — Al-Qareb Al-Sagheer Co.</h3>
+              <p>
+                Led marketing plans across Meta, TikTok &amp; Snapchat; managed Salla &amp; Shopify stores;
+                SEO Specialist for ICE CUBE; web content for JACK &amp; JONES and ICE CUBE; customer service &amp; sales support.
+              </p>
+            </div>
+          </li>
+          <li class="archive-item">
+            <span class="archive-num">02</span>
+            <div>
+              <span class="archive-date">2023 – Present · Freelance</span>
+              <h3>AI Specialist | Programmer | Graphic Designer | Content Writer</h3>
+              <p>
+                Built custom websites and digital solutions for clients. Delivered 150+ tailored CVs plus
+                branding, graphic design, presentations, and content writing projects.
+              </p>
+            </div>
+          </li>
+          <li class="archive-item">
+            <span class="archive-num">03</span>
+            <div>
+              <span class="archive-date">Seasonal Contracts · Events</span>
+              <h3>Event Organizer | Product Promoter &amp; Marketer | Cast</h3>
+              <p>
+                Collaborated with <strong>Diriyah Biennale Foundation</strong> and <strong>MBC</strong> on major events,
+                live activations, audience engagement, and brand representation.
+              </p>
+            </div>
+          </li>
+          <li class="archive-item">
+            <span class="archive-num">04</span>
+            <div>
+              <span class="archive-date">Education</span>
+              <h3>BBA — University of the People &amp; High School (99/100 GPA)</h3>
+              <p>
+                Bachelor of Business Administration (Expected to Graduate). High School Diploma — Administrative Track,
+                Sheikh Abdulaziz Bin Baz High School, graduating with 99/100 GPA.
+              </p>
+            </div>
+          </li>
+          <li class="archive-item">
+            <span class="archive-num">05</span>
+            <div>
+              <span class="archive-date">Certifications &amp; Programs</span>
+              <h3>McKinsey Forward · Edraak · Maarif · Rawaq · Udemy</h3>
+              <p>
+                McKinsey Forward Program • Cybersecurity Fundamentals • Bug Bounty Fundamentals (Udemy) •
+                Customer Service, Problem Solving &amp; Emotional Intelligence (Edraak) • Marketing &amp; Graphic Design Basics (Maarif) •
+                Stock Market Principles, Marketing Psychology &amp; Feasibility Studies (Rawaq).
+              </p>
+            </div>
+          </li>
+          <li class="archive-item">
+            <span class="archive-num">06</span>
+            <div>
+              <span class="archive-date">Volunteering &amp; Community</span>
+              <h3>13 Volunteering Opportunities · 516 Total Hours</h3>
+              <p>
+                Dedicated over 500 hours to community service, teamwork, organization, and real-world impact.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 9. INTERACTIVE MAD-LIBS CONTACT LETTER (Green Panel) -->
+    <section id="contact" class="section surface-green">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow">Start a conversation</p>
+          <h2 class="display-lg">
+            Write Me<br />
+            a Quick Letter.
+          </h2>
+          <p class="story-text">
+            Fill the blanks below and jump straight into WhatsApp or Email with the message already written.
+            Fast, human, zero boring forms.
+          </p>
+        </div>
+
+        <form class="letter-card" id="contactForm">
+          <p class="letter-text">
+            Dear Abdulrahman, I’m
+            <input type="text" id="senderName" placeholder="your name" required />
+            and I need
+            <select id="senderNeed">
+              <option value="a marketing campaign">a marketing campaign</option>
+              <option value="a website / portfolio">a website / portfolio</option>
+              <option value="SEO & e-commerce support">SEO &amp; e-commerce support</option>
+              <option value="branding & graphic design">branding &amp; graphic design</option>
+              <option value="a custom CV / presentation">a custom CV / presentation</option>
+              <option value="to hire you full-time">to hire you full-time</option>
+            </select>.
+            What I want more of is
+            <input type="text" id="senderGoal" placeholder="sales, leads, clarity..." required />.
+          </p>
+
+          <div class="letter-actions">
+            <button type="button" id="whatsappBtn" class="btn btn-cream">Send on WhatsApp &rarr;</button>
+            <button type="submit" class="btn btn-outline-cream">Open Email</button>
+          </div>
+          <p class="letter-note">
+            Or email directly: <a href="mailto:dahomz4adz@gmail.com">dahomz4adz@gmail.com</a> · Phone: <a href="tel:+966510103404">+966 510103404</a>
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 10. FLIPPABLE 3D BUSINESS CARD FOOTER (Matching "Take My Card.") -->
+    <footer class="section surface-dark footer-section">
+      <div class="container">
+        <div class="card-footer-grid">
+          <div>
+            <p class="eyebrow">Until next time</p>
+            <h2 class="display-xl">Take My<br />Card.</h2>
+            <p class="lead">
+              Digital marketer, designer, developer, and eternal optimist. Keep it handy — or flip it for direct contact.
+            </p>
+            <button type="button" class="btn btn-outline-cream mt-sm" id="flipCardBtn">Turn it over ↻</button>
+          </div>
+
+          <div class="flip-scene">
+            <div class="flip-card" id="businessCard">
+              <!-- Front -->
+              <div class="flip-face flip-front">
+                <div class="card-top-tag">RIYADH · KSA</div>
+                <div class="card-main-front">
+                  <p class="card-punchline">Makes Ideas Real.</p>
+                  <h3 class="card-name">Dahomz</h3>
+                  <p class="card-role">Abdulrahman Khalid Al-Mokhalalty</p>
+                  <p class="card-sub">Marketing · SEO · Web &amp; AI · Graphic Design</p>
+                </div>
+                <div class="card-ribbon">
+                  <span class="rib green"></span>
+                  <span class="rib crimson"></span>
+                  <span class="rib dark"></span>
+                </div>
+              </div>
+
+              <!-- Back -->
+              <div class="flip-face flip-back">
+                <div class="card-back-rows">
+                  <p class="card-back-title">Direct Line</p>
+                  <a href="tel:+966510103404">+966 510103404</a>
+                  <a href="mailto:dahomz4adz@gmail.com">dahomz4adz@gmail.com</a>
+                  <!-- Replace # with your real LinkedIn URL -->
+                  <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
+                  <a href="https://wa.me/966510103404" target="_blank" rel="noopener">WhatsApp ↗</a>
+                  <span class="card-loc">Riyadh, Saudi Arabia</span>
+                </div>
+                <button type="button" class="copy-email-btn" id="copyEmailBtn">Copy email address</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>Riyadh, Saudi Arabia</span>
+          <div class="footer-links">
+            <a href="mailto:dahomz4adz@gmail.com">dahomz4adz@gmail.com</a>
+            <a href="https://wa.me/966510103404" target="_blank" rel="noopener">WhatsApp</a>
+            <!-- Replace with your real LinkedIn URL -->
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="assets/cv.pdf" download>CV (PDF)</a>
+          </div>
+          <span>&copy; 2026 Dahomz · Abdulrahman Khalid</span>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close modal">&times;</button>
+      <div class="modal-media" id="modalMedia">
+        <img id="modalImg" src="" alt="Project image" />
+        <div class="modal-fallback" id="modalFallback"></div>
+      </div>
+      <div class="modal-body">
+        <span class="eyebrow text-dark" id="modalCategory"></span>
+        <h2 class="display-md text-dark" id="modalTitle"></h2>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-tags" id="modalTags"></div>
+        <div class="modal-gallery" id="modalGallery"></div>
+        <a href="#contact" class="btn btn-dark mt-sm" id="modalContactLink">Request something similar &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
