@@ -4,10 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dahomz — Abdulrahman Khalid Al-Mokhalalty</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet" />
   <meta name="description" content="Abdulrahman Khalid Al-Mokhalalty (Dahomz) — Digital Marketing, SEO, Web & AI Solutions, Graphic Design & Branding in Riyadh, Saudi Arabia." />
 
   <meta property="og:title" content="Dahomz — Marketing, SEO, Web & Design in Riyadh" />
-  <meta property="og:description" content="Campaigns, online stores, websites, logos and CVs by Abdulrahman Al-Mokhalalty." />
+  <meta property="og:description" content="Campaigns, online stores, websites, and logos by Abdulrahman Al-Mokhalalty." />
   <meta property="og:image" content="https://dahomz1.github.io/dahomz-portfolio/assets/profile.jpg" />
   <meta name="theme-color" content="#111d42" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232a2c30'/%3E%3Ctext x='16' y='24' font-size='22' font-family='Georgia' text-anchor='middle' fill='%23eceef1'%3ED%3C/text%3E%3C/svg%3E" />
@@ -539,7 +540,7 @@
     .section:not(.foot){position:relative!important;top:0!important}
     .hero::after,#about::after{display:none}
     .hero .portrait-box{background:#030716}
-    .shine{background:linear-gradient(100deg,#8fa2d6 20%,#fff 40%,#8fa2d6 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+    .shine{padding-bottom:.14em;background:linear-gradient(100deg,#8fa2d6 20%,#fff 40%,#8fa2d6 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
     .hero .h-xl span.ln.shine{animation:rise .9s .3s both,shine 4s linear 1.2s infinite}
     @keyframes shine{to{background-position:-250% 0}}
     .rv{opacity:0;translate:0 0;scale:.92;filter:blur(12px);transition:opacity .9s,scale .9s cubic-bezier(.2,.8,.2,1),filter .9s}
@@ -551,11 +552,36 @@
     .kpi:hover,.stats>div:hover{translate:0 -8px;box-shadow:0 14px 40px rgba(120,150,255,.25);border-color:#c5cfe3}
     .ch{display:inline-block;transition:translate .25s,color .25s}.ch:hover{translate:0 -10px;color:#9fb4ff}
     @media (prefers-reduced-motion:reduce){.rv{scale:1;filter:none}}
+
+    /* Intro, portal transition, terminal */
+    #intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(circle,#0f1b45,#01030a 70%);transition:clip-path 1.2s cubic-bezier(.76,0,.24,1);clip-path:circle(150% at 50% 50%)}
+    #intro.open{clip-path:circle(0 at 50% 50%);pointer-events:none}
+    #enter{background:none;border:0;cursor:pointer;color:#e8edf8;width:min(640px,92vw);transition:scale 1s,opacity .8s,filter .8s}
+    #intro.open #enter{scale:3;opacity:0;filter:blur(10px)}
+    #enter text{font:150px "Great Vibes",cursive;fill:transparent;stroke:#dbe4fb;stroke-width:1.4;stroke-dasharray:900;stroke-dashoffset:900;animation:sign 2.6s ease forwards,ink 1s 2.2s forwards}
+    @keyframes sign{to{stroke-dashoffset:0}}@keyframes ink{to{fill:#dbe4fb}}
+    #enter span{display:block;font:600 .8rem monospace;letter-spacing:.2em;animation:pulse 2s infinite}
+    @keyframes pulse{50%{opacity:.3}}
+    ::view-transition-old(root){animation:none}
+    ::view-transition-new(root){animation:portal .9s cubic-bezier(.76,0,.24,1)}
+    @keyframes portal{from{clip-path:circle(0 at var(--px,50%) var(--py,50%))}to{clip-path:circle(160% at var(--px,50%) var(--py,50%))}}
+    #hud{position:fixed;left:50%;bottom:90px;translate:-50% 20px;z-index:120;opacity:0;pointer-events:none;white-space:nowrap;font:600 .8rem monospace;padding:12px 18px;border-radius:10px;border:1px solid #6b7aa8;background:#050a1ce8;color:#9fe0b8;transition:.3s}
+    #hud.on{opacity:1;translate:-50% 0}
+    #termBtn{position:fixed;right:18px;bottom:18px;z-index:110;width:50px;height:50px;border-radius:50%;border:1px solid #6b7aa8;background:#0a1026;color:#9fe0b8;font:700 1rem monospace;cursor:pointer}
+    #term{position:fixed;right:18px;bottom:80px;z-index:110;width:min(330px,calc(100vw - 36px));padding:16px;border-radius:14px;border:1px solid #6b7aa8;background:#030716f2;color:#cfe0ff;font:.85rem/1.8 monospace}
+    #term[hidden]{display:none}
+    #cmd{background:none;border:0;color:#9fe0b8;font:inherit;font-size:16px;outline:0;width:85%}
   </style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
 
+  <div id="intro"><button id="enter" type="button" aria-label="Enter the site">
+    <svg viewBox="0 0 600 220"><text x="300" y="145" text-anchor="middle">Dahomz</text></svg>
+    <span>Tap the signature to enter</span></button></div>
+  <div id="hud" aria-hidden="true"></div>
+  <button id="termBtn" type="button" aria-label="Open terminal">&gt;_</button>
+  <div id="term" hidden><div id="out">Type: work, results, services, about, contact</div><label>$ <input id="cmd" autocomplete="off" spellcheck="false" aria-label="Command"></label></div>
   <canvas id="sky" aria-hidden="true"></canvas><div id="bar"></div><button id="menuBtn" type="button" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
   <aside class="rail" aria-label="Navigation">
     <a href="#start" class="rail-sig">Dahomz</a>
@@ -597,7 +623,7 @@
           </div>
           <div class="stats">
             <div><span class="stat-n">3+</span><span class="stat-l">Years Active</span></div>
-            <div><span class="stat-n">150+</span><span class="stat-l">Custom CVs</span></div>
+            <div><span class="stat-n">2.54x</span><span class="stat-l">Peak ROAS</span></div>
             <div><span class="stat-n">516</span><span class="stat-l">Volunteer Hrs</span></div>
             <div><span class="stat-n">99</span><span class="stat-l">HS GPA</span></div>
           </div>
@@ -759,12 +785,12 @@
             </div>
           </article>
           <article class="spine">
-            <button class="spine-btn" type="button" aria-expanded="false"><span>Copy &amp; CVs</span></button>
+            <button class="spine-btn" type="button" aria-expanded="false"><span>Copy &amp; Content</span></button>
             <div class="spine-body">
               <span class="mono">05 · WRITING</span>
-              <h3>Content, Decks &amp; CVs</h3>
+              <h3>Content &amp; Decks</h3>
               <p class="spine-kick">Words that open doors.</p>
-              <p>150+ tailored CVs delivered alongside persuasive website copy, presentations, and structured documents in both Arabic and English.</p>
+              <p>Persuasive website copy, presentations, and structured documents in both Arabic and English.</p>
               <a href="#contact" class="btn btn-cream btn-sm">Order a CV or deck &rarr;</a>
             </div>
           </article>
@@ -774,7 +800,7 @@
 
     <section class="scene" id="scene">
       <div class="scene-pin"><div class="scene-bg" id="sceneBg"></div>
-        <p class="scene-txt" id="sceneTxt">Riyadh, late at night. One desk, one screen, and an idea that will be real by morning.</p>
+        <p class="scene-txt" id="sceneTxt">I read the data, write the code, and launch the campaign. Every click is measured, and every result is earned.</p>
       </div>
     </section>
 
@@ -866,7 +892,7 @@
         </div>
         <ol class="arch-list">
           <li class="arch-item"><span class="arch-num">01</span><div><span class="mono dark-txt">April 2026 – October 2026 · Riyadh</span><h3>Marketing &amp; Customer Service Specialist — Al-Qareb Al-Sagheer Co.</h3><p>Digital campaigns on Meta, TikTok &amp; Snapchat; Salla &amp; Shopify stores; SEO Specialist for ICE CUBE; web content for JACK &amp; JONES &amp; ICE CUBE; customer service.</p></div></li>
-          <li class="arch-item"><span class="arch-num">02</span><div><span class="mono dark-txt">2023 – Present · Freelance</span><h3>AI Specialist · Programmer · Graphic Designer · Content Writer</h3><p>Custom websites &amp; digital solutions. Delivered 150+ tailored CVs plus branding, design, presentations &amp; copywriting.</p></div></li>
+          <li class="arch-item"><span class="arch-num">02</span><div><span class="mono dark-txt">2023 – Present · Freelance</span><h3>AI Specialist · Programmer · Graphic Designer · Content Writer</h3><p>Custom websites &amp; digital solutions. Delivered branding, design, presentations &amp; copywriting.</p></div></li>
           <li class="arch-item"><span class="arch-num">03</span><div><span class="mono dark-txt">Seasonal Contracts</span><h3>Event Organizer · Product Promoter · Cast</h3><p>Major events &amp; activations with <strong>Diriyah Biennale Foundation</strong> and <strong>MBC</strong>.</p></div></li>
           <li class="arch-item"><span class="arch-num">04</span><div><span class="mono dark-txt">Education</span><h3>BBA — University of the People &amp; High School (99/100)</h3><p>Bachelor of Business Administration (Expected). Administrative Track, Sheikh Abdulaziz Bin Baz High School — GPA 99/100.</p></div></li>
           <li class="arch-item"><span class="arch-num">05</span><div><span class="mono dark-txt">Courses</span><h3>McKinsey Forward · Edraak · Maarif · Rawaq · Udemy</h3><p>McKinsey Forward Program • Cybersecurity &amp; Bug Bounty Fundamentals • Customer Service, Problem Solving &amp; Emotional Intelligence • Marketing Psychology, Stock Market Principles &amp; Feasibility Studies.</p></div></li>
@@ -893,7 +919,7 @@
               <option value="a website / portfolio">a website / portfolio</option>
               <option value="SEO & e-commerce support">SEO &amp; e-commerce</option>
               <option value="branding & graphic design">branding &amp; design</option>
-              <option value="a custom CV / deck">a custom CV / deck</option>
+              <option value="a presentation deck">a presentation deck</option>
               <option value="to hire you full-time">to hire you full-time</option>
             </select>.
             What I want more of is
@@ -1275,21 +1301,6 @@
     };
     frame();
 
-    // Warp jump between sections
-    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-      const el = document.getElementById(a.hash.slice(1));
-      if (!el || calm) return;
-      e.preventDefault();
-      document.body.classList.add('warp');
-      let n = 0;
-      const push = setInterval(() => { boost = .05; if (++n > 14) clearInterval(push); }, 50);
-      setTimeout(() => {
-        scrollTo({ top: el.getBoundingClientRect().top + scrollY, behavior: 'instant' });
-        history.replaceState(null, '', a.hash);
-        document.body.classList.remove('warp');
-      }, 500);
-    }));
-
     // Interactive numbers: count up on view, replay on hover
     const count = el => {
       const [, pre, num, post] = el.dataset.v.match(/^(\D*)([\d.]+)(.*)$/);
@@ -1316,6 +1327,55 @@
       });
       walk(h);
     });
+
+    // Page transition: circular portal from the click point, with a code readout
+    const hud = document.getElementById('hud');
+    let hudT;
+    function go(id, x = innerWidth / 2, y = innerHeight / 2) {
+      const el = document.getElementById(id);
+      if (!el) return false;
+      const jump = () => { scrollTo({ top: el.getBoundingClientRect().top + scrollY, behavior: 'instant' }); history.replaceState(null, '', '#' + id); };
+      if (calm) { jump(); return true; }
+      const text = `> router.push('/${id}')  ✓`;
+      let n = 0;
+      clearInterval(hudT); hud.classList.add('on');
+      hudT = setInterval(() => { hud.textContent = text.slice(0, ++n); if (n >= text.length) { clearInterval(hudT); setTimeout(() => hud.classList.remove('on'), 800); } }, 22);
+      document.documentElement.style.setProperty('--px', x + 'px');
+      document.documentElement.style.setProperty('--py', y + 'px');
+      boost = .06;
+      document.startViewTransition ? document.startViewTransition(jump) : jump();
+      return true;
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      if (go(a.hash.slice(1), e.clientX || undefined, e.clientY || undefined)) e.preventDefault();
+    }));
+
+    // Mini terminal
+    const term = document.getElementById('term'), cmd = document.getElementById('cmd');
+    document.getElementById('termBtn').addEventListener('click', () => { term.hidden = !term.hidden; if (!term.hidden) cmd.focus(); });
+    cmd.addEventListener('keydown', e => {
+      if (e.key === 'Escape') term.hidden = true;
+      if (e.key !== 'Enter') return;
+      const id = cmd.value.trim().toLowerCase();
+      cmd.value = '';
+      const ok = ['start', 'work', 'results', 'services', 'about', 'contact'].includes(id) && go(id);
+      document.getElementById('out').textContent = ok ? `Opening ${id}…` : 'Unknown command. Try: work, results, contact';
+      if (ok) term.hidden = true;
+    });
+
+    // Signature intro
+    const intro = document.getElementById('intro');
+    if (location.hash) intro.remove();
+    else {
+      document.body.classList.add('locked');
+      document.getElementById('enter').addEventListener('click', () => {
+        intro.classList.add('open');
+        document.body.classList.remove('locked');
+        boost = .09;
+        document.querySelectorAll('.hero .ln').forEach(l => { l.style.animationName = 'none'; void l.offsetWidth; l.style.animationName = ''; });
+        setTimeout(() => intro.remove(), 1300);
+      }, { once: true });
+    }
 
     renderWork('all');
   </script>
