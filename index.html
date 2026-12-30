@@ -531,12 +531,32 @@
     .wire-card{background:rgba(14,22,52,.85);color:#e8edf8}
     .rail-theme{display:none!important}
     #sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+
+    /* Living space + new transitions */
+    body{background:radial-gradient(120% 80% at 70% 0%,#101c44,#070d24 45%,#01030a) fixed #01030a}
+    #sky{z-index:-1}
+    .section,.section.s-cream,.section.s-green,.section.s-dark,.section.hero,.scene,.scene-bg,footer.section{background:transparent!important;box-shadow:none!important;border-radius:0}
+    .section:not(.foot){position:relative!important;top:0!important}
+    .hero::after,#about::after{display:none}
+    .hero .portrait-box{background:#030716}
+    .shine{background:linear-gradient(100deg,#8fa2d6 20%,#fff 40%,#8fa2d6 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero .h-xl span.ln.shine{animation:rise .9s .3s both,shine 4s linear 1.2s infinite}
+    @keyframes shine{to{background-position:-250% 0}}
+    .rv{opacity:0;translate:0 0;scale:.92;filter:blur(12px);transition:opacity .9s,scale .9s cubic-bezier(.2,.8,.2,1),filter .9s}
+    .rv.in{opacity:1;scale:1;filter:none}
+    .warp main,.warp #start~*{pointer-events:none}
+    .section>.container{transition:opacity .45s,scale .6s cubic-bezier(.5,0,.2,1),filter .45s}
+    .warp .section>.container{opacity:0;scale:1.12;filter:blur(14px)}
+    .kpi,.stats>div,.entry,.dict-grid li{transition:translate .3s,border-color .3s,box-shadow .3s}
+    .kpi:hover,.stats>div:hover{translate:0 -8px;box-shadow:0 14px 40px rgba(120,150,255,.25);border-color:#c5cfe3}
+    .ch{display:inline-block;transition:translate .25s,color .25s}.ch:hover{translate:0 -10px;color:#9fb4ff}
+    @media (prefers-reduced-motion:reduce){.rv{scale:1;filter:none}}
   </style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
 
-  <canvas id="sky" aria-hidden="true"></canvas><div id="bar"></div><button id="menuBtn" type="button" aria-expanded="false" aria-label="Menu"><i></i><i></i></button><div id="curtain" aria-hidden="true"></div>
+  <canvas id="sky" aria-hidden="true"></canvas><div id="bar"></div><button id="menuBtn" type="button" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
   <aside class="rail" aria-label="Navigation">
     <a href="#start" class="rail-sig">Dahomz</a>
     <nav class="rail-nav">
@@ -554,7 +574,6 @@
 
     <!-- 1. HERO -->
     <section id="start" class="section hero s-dark">
-      <div class="lamp" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div>
           <div class="masthead">
@@ -563,9 +582,9 @@
           </div>
           <p class="role">Growth Marketing Lead · Performance Marketing &amp; Lead Generation<br />Google Ads • TikTok • Snapchat • Meta · GA4 &amp; GTM · Built AI-Powered CRM</p>
           <h1 class="h-xl">
-            <span class="ln" style="animation-delay:0.0s">One Man.</span>
-            <span class="ln" style="animation-delay:0.15s">Four Crafts.</span>
-            <span class="ln it-brass" style="animation-delay:.3s">Zero Excuses.</span>
+            <span class="ln">Strategy.</span>
+            <span class="ln" style="animation-delay:.15s">Performance.</span>
+            <span class="ln shine" style="animation-delay:.3s">Real growth.</span>
           </h1>
           <p class="lead">
             I’m <strong>Abdulrahman Khalid Al-Mokhalalty</strong> — known as <strong>Dahomz</strong>.
@@ -1198,11 +1217,6 @@
     });
 
     // Layers, reveal and page transitions
-    const stack = () => document.querySelectorAll('.section:not(.foot)').forEach(el => el.style.setProperty('--stick', Math.min(0, innerHeight - el.offsetHeight) + 'px'));
-    const ro = new ResizeObserver(stack);
-    document.querySelectorAll('.section').forEach(el => ro.observe(el));
-    addEventListener('resize', stack); stack();
-
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
     document.querySelectorAll('.section:not(.hero) :is(.h-lg,.h-md,.lead,.eyebrow,.shelf,.browser,.stats)').forEach(el => { el.classList.add('rv'); io.observe(el); });
 
@@ -1211,22 +1225,6 @@
       bar.style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight)})`;
       if (!calm) { const p = Math.min(1, scrollY / innerHeight); heroBox.style.translate = `0 ${p * 60}px`; heroBox.style.opacity = 1 - p * .7; }
     }, { passive: true });
-
-    const curtain = document.getElementById('curtain');
-    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-      const id = a.getAttribute('href').slice(1), el = document.getElementById(id);
-      if (!el || calm) return;
-      e.preventDefault();
-      curtain.textContent = id[0].toUpperCase() + id.slice(1);
-      curtain.classList.remove('go'); void curtain.offsetWidth; curtain.classList.add('go');
-      setTimeout(() => {
-        document.body.classList.add('flat');
-        const y = el.getBoundingClientRect().top + scrollY;
-        document.body.classList.remove('flat');
-        scrollTo({ top: y, behavior: 'instant' });
-        history.replaceState(null, '', '#' + id);
-      }, 500);
-    }));
 
     // Menu, counters, chart, active link
     const menu = document.getElementById('menuBtn');
@@ -1252,26 +1250,72 @@
       if (sec) navLinks.forEach(l => l.classList.toggle('active', l.hash === '#' + sec.id));
     }, { passive: true });
 
-    // Twinkling stars and shooting stars
-    if (!calm) {
-      const sky = document.getElementById('sky'), c = sky.getContext('2d');
-      let stars = [], meteor;
-      const size = () => { sky.width = innerWidth; sky.height = innerHeight; stars = Array.from({ length: Math.round(innerWidth / 28) }, () => ({ x: Math.random() * sky.width, y: Math.random() * sky.height, f: Math.random() * 6 })); };
-      addEventListener('resize', size); size();
-      const draw = t => {
-        c.clearRect(0, 0, sky.width, sky.height);
-        stars.forEach(s => { c.fillStyle = `rgba(225,233,250,${Math.max(0, Math.sin(t / 700 + s.f)) * .7})`; c.fillRect(s.x, s.y, 2, 2); });
-        if (!meteor && Math.random() < .004) meteor = { x: Math.random() * sky.width, y: Math.random() * sky.height * .4, a: 1 };
-        if (meteor) {
-          const m = meteor, g = c.createLinearGradient(m.x, m.y, m.x - 120, m.y - 50);
-          g.addColorStop(0, `rgba(235,240,255,${m.a})`); g.addColorStop(1, 'transparent');
-          c.strokeStyle = g; c.beginPath(); c.moveTo(m.x, m.y); c.lineTo(m.x - 120, m.y - 50); c.stroke();
-          m.x += 9; m.y += 3.8; m.a -= .018; if (m.a <= 0) meteor = null;
-        }
-        requestAnimationFrame(draw);
-      };
-      requestAnimationFrame(draw);
-    }
+    // Flying starfield
+    const sky = document.getElementById('sky'), cx = sky.getContext('2d');
+    let W, H, stars, boost = 0, mx = 0, my = 0, lastY = scrollY;
+    const star = () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() * .9 + .1 });
+    const size = () => { W = sky.width = innerWidth; H = sky.height = innerHeight; stars = Array.from({ length: W < 640 ? 170 : 420 }, star); };
+    size(); addEventListener('resize', size);
+    addEventListener('pointermove', e => { mx = e.clientX / W - .5; my = e.clientY / H - .5; });
+    addEventListener('scroll', () => { boost = Math.min(.02, boost + Math.abs(scrollY - lastY) * .00004); lastY = scrollY; }, { passive: true });
+    const project = s => [W / 2 + s.x / s.z * W / 2 - mx * 40 / s.z, H / 2 + s.y / s.z * H / 2 - my * 40 / s.z];
+    const frame = () => {
+      cx.clearRect(0, 0, W, H);
+      for (const s of stars) {
+        const [px, py] = project(s);
+        s.z -= calm ? 0 : .0006 + boost;
+        const [x, y] = project(s);
+        if (s.z < .05 || x < 0 || x > W || y < 0 || y > H) { Object.assign(s, star(), { z: 1 }); continue; }
+        cx.strokeStyle = `rgba(205,218,255,${Math.min(1, 1.15 - s.z)})`;
+        cx.lineWidth = Math.min(2.6, .6 / s.z + .4); cx.lineCap = 'round';
+        cx.beginPath(); cx.moveTo(px, py); cx.lineTo(x + .1, y); cx.stroke();
+      }
+      boost *= .94;
+      if (!calm) requestAnimationFrame(frame);
+    };
+    frame();
+
+    // Warp jump between sections
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const el = document.getElementById(a.hash.slice(1));
+      if (!el || calm) return;
+      e.preventDefault();
+      document.body.classList.add('warp');
+      let n = 0;
+      const push = setInterval(() => { boost = .05; if (++n > 14) clearInterval(push); }, 50);
+      setTimeout(() => {
+        scrollTo({ top: el.getBoundingClientRect().top + scrollY, behavior: 'instant' });
+        history.replaceState(null, '', a.hash);
+        document.body.classList.remove('warp');
+      }, 500);
+    }));
+
+    // Interactive numbers: count up on view, replay on hover
+    const count = el => {
+      const [, pre, num, post] = el.dataset.v.match(/^(\D*)([\d.]+)(.*)$/);
+      const dec = (num.split('.')[1] || '').length; let t0;
+      const step = t => { t0 ??= t; const k = Math.max(0, Math.min(1, (t - t0) / 1200)); el.textContent = pre + (num * (1 - (1 - k) ** 3)).toFixed(dec) + post; if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    };
+    const statIo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { statIo.unobserve(e.target); if (!calm) count(e.target); } }));
+    document.querySelectorAll('.stat-n').forEach(el => { el.dataset.v = el.textContent.trim(); statIo.observe(el); el.parentElement.addEventListener('mouseenter', () => count(el)); });
+    document.querySelectorAll('.kpi').forEach(k => { const el = k.querySelector('b'); el.dataset.v = el.textContent; k.addEventListener('mouseenter', () => count(el)); });
+
+    // Interactive headings: letters lift on hover
+    document.querySelectorAll('.hero .ln:not(.shine), .section .h-lg').forEach(h => {
+      const walk = node => [...node.childNodes].forEach(n => {
+        if (n.nodeType !== 3) return walk(n);
+        const f = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(w => {
+          if (!w.trim()) return f.append(w);
+          const word = document.createElement('span'); word.style.whiteSpace = 'nowrap';
+          [...w].forEach(c => { const i = document.createElement('i'); i.className = 'ch'; i.style.fontStyle = 'inherit'; i.textContent = c; word.append(i); });
+          f.append(word);
+        });
+        n.replaceWith(f);
+      });
+      walk(h);
+    });
 
     renderWork('all');
   </script>
