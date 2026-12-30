@@ -473,11 +473,30 @@
     .flip-scene{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s}
     @media (max-width:980px){.spine-art{width:70%;margin:0 auto 20px}.spine.active{flex-direction:column}.lamp{right:4%;scale:.6;transform-origin:50% 0}}
     @media (prefers-reduced-motion:reduce){.lamp,.hero span.ln{animation:none!important}.scene{height:auto}.scene-txt span{opacity:1}}
+
+    /* Layers, texture, transitions */
+    .role{font-weight:600;color:#c9ccd1;margin:14px 0;line-height:1.7;font-size:.95rem}
+    .hero{background:#020208}
+    .hero .portrait-box{border:0;border-radius:0;aspect-ratio:1;background:#020208;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent);mask-image:radial-gradient(closest-side,#000 72%,transparent);width:115%;max-width:640px}
+    .hero .portrait-box img{width:100%;height:100%;object-fit:cover}
+    .portrait-cap{justify-content:center;gap:24px}
+    body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+    .section:not(.foot){position:sticky;top:var(--stick,0px);box-shadow:0 -24px 60px rgba(0,0,0,.5)}
+    .section.foot,.scene{position:relative}
+    body.flat .section{position:relative;top:0}
+    .rv{opacity:0;translate:0 50px;transition:opacity .8s,translate .9s cubic-bezier(.2,.8,.2,1)}
+    .rv.in{opacity:1;translate:0 0}
+    #bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#6f737a,#fff);z-index:95}
+    #curtain{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:linear-gradient(120deg,#08080a,#2a2c30);color:#eceef1;font:900 clamp(2.5rem,8vw,6rem) var(--f-disp);transform:translateY(101%);visibility:hidden}
+    #curtain.go{visibility:visible;animation:curtain 1.1s cubic-bezier(.76,0,.24,1)}
+    @keyframes curtain{0%{transform:translateY(101%)}40%,60%{transform:none}100%{transform:translateY(-101%)}}
+    @media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none}}
   </style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
 
+  <div id="bar"></div><div id="curtain" aria-hidden="true"></div>
   <aside class="rail" aria-label="Navigation">
     <a href="#start" class="rail-sig">Dahomz</a>
     <nav class="rail-nav">
@@ -502,6 +521,7 @@
             <span class="mono">VOL. 03 · RIYADH, KSA</span>
             <span class="pill"><i></i> Available for projects</span>
           </div>
+          <p class="role">Growth Marketing Lead · Performance Marketing &amp; Lead Generation<br />Google Ads • TikTok • Snapchat • Meta · GA4 &amp; GTM · Built AI-Powered CRM</p>
           <h1 class="h-xl">
             <span class="ln" style="animation-delay:0.0s">One Man.</span>
             <span class="ln" style="animation-delay:0.15s">Four Crafts.</span>
@@ -896,9 +916,8 @@
     const WA = '966510103404';
 
     const PROJECTS = [
-      { id:'origin', title:'Origin of Meat', ar:'أصل اللحوم', cat:'client', label:'Client Campaign · Social Media', year:'2025', badge:'CAMPAIGN · 6 POSTS', bg:'linear-gradient(135deg,#2a2c30 0%,#4a4d53 58%,#090907 100%)', url:'dahomz / origin-of-meat', img:'assets/work/origin-1.jpg', gal:['assets/work/origin-1.jpg','assets/work/origin-2.jpg','assets/work/origin-3.jpg','assets/work/origin-4.jpg','assets/work/origin-5.jpg','assets/work/origin-6.jpg'], desc:'Full series of Arabic e-commerce promotional offers and brand storytelling visuals crafted for Origin of Meat (أصل اللحوم).', tags:['Social Media','Offer Creatives','Arabic Type','Photoshop'] },
-      { id:'ice', title:'ICE CUBE Store & SEO', ar:'متجر ICE CUBE', cat:'client', label:'SEO · E-Commerce', year:'2026', badge:'E-COMMERCE & SEO', bg:'linear-gradient(135deg,#122940 0%,#205375 60%,#090907 100%)', url:'dahomz / ice-cube', img:'assets/work/ice-cube.jpg', gal:[], desc:'SEO Specialist & web content manager for ICE CUBE website and online store — growing search visibility and product pages.', tags:['SEO','E-Commerce','Web Content','Al-Qareb Al-Sagheer'] },
       { id:'jj', title:'JACK & JONES Content', ar:'محتوى متجر JACK & JONES', cat:'client', label:'Web Content · Campaigns', year:'2026', badge:'WEB & PAID SOCIAL', bg:'linear-gradient(135deg,#211f1b 0%,#3c352d 60%,#090907 100%)', url:'dahomz / jack-and-jones', img:'assets/work/jack-jones.jpg', gal:[], desc:'Managed website content while supporting Meta, TikTok & Snapchat campaigns and brand representation.', tags:['Web Content','Salla & Shopify','Paid Ads'] },
+      { id:'ice', title:'ICE CUBE Store & SEO', ar:'متجر ICE CUBE', cat:'client', label:'SEO · E-Commerce', year:'2026', badge:'E-COMMERCE & SEO', bg:'linear-gradient(135deg,#122940 0%,#205375 60%,#090907 100%)', url:'dahomz / ice-cube', img:'assets/work/ice-cube.jpg', gal:[], desc:'SEO Specialist & web content manager for ICE CUBE website and online store — growing search visibility and product pages.', tags:['SEO','E-Commerce','Web Content','Al-Qareb Al-Sagheer'] },
       { id:'cvs', title:'150+ Custom CVs', ar:'تصميم أكثر من 150 سيرة ذاتية', cat:'client', label:'Freelance · Personal Branding', year:'2023–26', badge:'150+ DELIVERED', bg:'linear-gradient(135deg,#4a4d53 0%,#440a0b 62%,#090907 100%)', url:'dahomz / cv-studio', img:'assets/work/cvs.jpg', gal:[], desc:'Designed and structured over 150 tailored CVs, portfolios & presentations helping clients land interviews.', tags:['CV Design','Copywriting','Presentations'] },
       { id:'bab', title:'Bab Al-Shahbaa', ar:'ملحمة ساحة باب الشهباء', cat:'branding', label:'Logo & Identity', year:'Logo', badge:'MONOCHROME EMBLEM', bg:'linear-gradient(135deg,#22201d 0%,#0b0b09 100%)', url:'dahomz / logos/bab-alshahbaa', img:'assets/logos/bab-alshahbaa.png', gal:[], desc:'Heritage butcher shop emblem combining crossed cleavers, ribbon framing & custom Arabic calligraphy.', tags:['Logo Design','Calligraphy','Illustrator'] },
       { id:'marhama', title:'Marhama Private Ltd.', ar:'شركة مرحمة الخاصة المحدودة', cat:'branding', label:'Corporate Logo', year:'Logo', badge:'CORPORATE MARK', bg:'linear-gradient(135deg,#183a5c 0%,#2a2c30 100%)', url:'dahomz / logos/marhama', img:'assets/logos/marhama.png', gal:[], desc:'Geometric layered diamond identity pairing clean Arabic & English corporate wordmarks.', tags:['Corporate Identity','Bilingual Logo'] },
@@ -907,7 +926,8 @@
       { id:'mx', title:'MX Car Rental', ar:'مكس لتأجير السيارات', cat:'branding', label:'Mobility Logo', year:'Logo', badge:'AUTOMOTIVE MARK', bg:'linear-gradient(135deg,#5c3d0e 0%,#16130f 100%)', url:'dahomz / logos/mx-cars', img:'assets/logos/mx-cars.png', gal:[], desc:'Dynamic speedometer arc woven into Arabic lettering for a modern car rental brand.', tags:['Automotive','Bilingual Logo'] },
       { id:'amwaj', title:'Amwaj Naqi', ar:'أمواج نقي', cat:'branding', label:'Beverage Logo', year:'Logo', badge:'WATER BRAND', bg:'linear-gradient(135deg,#0d4b7a 0%,#092238 100%)', url:'dahomz / logos/amwaj-naqi', img:'assets/logos/amwaj-naqi.png', gal:[], desc:'Fresh blue water-splash emblem crafted for a purified water brand.', tags:['Beverage','Illustration'] },
       { id:'teeb', title:'Teeb Al-Aseel', ar:'طيب الأصيل', cat:'branding', label:'Perfume Logo', year:'Logo', badge:'LUXURY FRAGRANCE', bg:'linear-gradient(135deg,#2c2925 0%,#090908 100%)', url:'dahomz / logos/teeb-alaseel', img:'assets/logos/teeb-alaseel.png', gal:[], desc:'Ornate silver perfume-bottle emblem set on deep charcoal for a refined fragrance house.', tags:['Luxury Identity','Ornamentation'] },
-      { id:'fun', title:'For Fun :) Posters', ar:'تصاميم وتجارب بصرية — 10 بوسترات', cat:'fun', label:'10 Concept Ads', year:'Archive', badge:'PLAYGROUND · 10', bg:'linear-gradient(135deg,#4a4d53 0%,#2a2c30 58%,#090907 100%)', url:'dahomz / for-fun', img:'assets/fun/albaik.jpg', gal:['assets/fun/creed.jpg','assets/fun/worldcup-2022.jpg','assets/fun/switz.jpg','assets/fun/lusine.jpg','assets/fun/albaik.jpg','assets/fun/dicaprio.jpg','assets/fun/mass-gainer.jpg','assets/fun/porsche-911.jpg','assets/fun/nada-protein.jpg','assets/fun/broasted.jpg'], desc:'10 self-initiated ads & movie posters: Creed, World Cup 2022, Switz, L’usine, AlBaik, DiCaprio, Mass Gainer, Porsche 911 GT3 RS, Nada Protein & Al Qandeel Al Dahabi Broasted.', tags:['Manipulation','Concept Ads','Poster Art','Photoshop'] }
+      { id:'fun', title:'For Fun :) Posters', ar:'تصاميم وتجارب بصرية — 10 بوسترات', cat:'fun', label:'10 Concept Ads', year:'Archive', badge:'PLAYGROUND · 10', bg:'linear-gradient(135deg,#4a4d53 0%,#2a2c30 58%,#090907 100%)', url:'dahomz / for-fun', img:'assets/fun/albaik.jpg', gal:['assets/fun/creed.jpg','assets/fun/worldcup-2022.jpg','assets/fun/switz.jpg','assets/fun/lusine.jpg','assets/fun/albaik.jpg','assets/fun/dicaprio.jpg','assets/fun/mass-gainer.jpg','assets/fun/porsche-911.jpg','assets/fun/nada-protein.jpg','assets/fun/broasted.jpg'], desc:'10 self-initiated ads & movie posters: Creed, World Cup 2022, Switz, L’usine, AlBaik, DiCaprio, Mass Gainer, Porsche 911 GT3 RS, Nada Protein & Al Qandeel Al Dahabi Broasted.', tags:['Manipulation','Concept Ads','Poster Art','Photoshop'] },
+      { id:'origin', title:'Origin of Meat', ar:'أصل اللحوم', cat:'client', label:'Client Campaign · Social Media', year:'2025', badge:'CAMPAIGN · 6 POSTS', bg:'linear-gradient(135deg,#2a2c30 0%,#4a4d53 58%,#090907 100%)', url:'dahomz / origin-of-meat', img:'assets/work/origin-1.jpg', gal:['assets/work/origin-1.jpg','assets/work/origin-2.jpg','assets/work/origin-3.jpg','assets/work/origin-4.jpg','assets/work/origin-5.jpg','assets/work/origin-6.jpg'], desc:'Full series of Arabic e-commerce promotional offers and brand storytelling visuals crafted for Origin of Meat (أصل اللحوم).', tags:['Social Media','Offer Creatives','Arabic Type','Photoshop'] },
     ];
 
     function smartImg(imgEl, artEl, src) {
@@ -1138,6 +1158,37 @@
       pb.style.setProperty('--mx', x * 22 + 'px'); pb.style.setProperty('--my', y * 14 + 'px');
       fs.style.setProperty('--ry', x * 14 + 'deg'); fs.style.setProperty('--rx', -y * 10 + 'deg');
     });
+
+    // Layers, reveal and page transitions
+    const stack = () => document.querySelectorAll('.section:not(.foot)').forEach(el => el.style.setProperty('--stick', Math.min(0, innerHeight - el.offsetHeight) + 'px'));
+    const ro = new ResizeObserver(stack);
+    document.querySelectorAll('.section').forEach(el => ro.observe(el));
+    addEventListener('resize', stack); stack();
+
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
+    document.querySelectorAll('.section:not(.hero) :is(.h-lg,.h-md,.lead,.eyebrow,.shelf,.browser,.stats)').forEach(el => { el.classList.add('rv'); io.observe(el); });
+
+    const bar = document.getElementById('bar'), heroBox = document.querySelector('.hero-grid');
+    addEventListener('scroll', () => {
+      bar.style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight)})`;
+      if (!calm) { const p = Math.min(1, scrollY / innerHeight); heroBox.style.translate = `0 ${p * 60}px`; heroBox.style.opacity = 1 - p * .7; }
+    }, { passive: true });
+
+    const curtain = document.getElementById('curtain');
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const id = a.getAttribute('href').slice(1), el = document.getElementById(id);
+      if (!el || calm) return;
+      e.preventDefault();
+      curtain.textContent = id[0].toUpperCase() + id.slice(1);
+      curtain.classList.remove('go'); void curtain.offsetWidth; curtain.classList.add('go');
+      setTimeout(() => {
+        document.body.classList.add('flat');
+        const y = el.getBoundingClientRect().top + scrollY;
+        document.body.classList.remove('flat');
+        scrollTo({ top: y, behavior: 'instant' });
+        history.replaceState(null, '', '#' + id);
+      }, 500);
+    }));
 
     renderWork('all');
   </script>
