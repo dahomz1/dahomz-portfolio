@@ -6,6 +6,11 @@
   <title>Dahomz — Abdulrahman Khalid Al-Mokhalalty</title>
   <meta name="description" content="Abdulrahman Khalid Al-Mokhalalty (Dahomz) — Digital Marketing, SEO, Web & AI Solutions, Graphic Design & Branding in Riyadh, Saudi Arabia." />
 
+  <meta property="og:title" content="Dahomz — Marketing, SEO, Web & Design in Riyadh" />
+  <meta property="og:description" content="Campaigns, online stores, websites, logos and CVs by Abdulrahman Al-Mokhalalty." />
+  <meta property="og:image" content="https://dahomz1.github.io/dahomz-portfolio/assets/profile.jpg" />
+  <meta name="theme-color" content="#0d3a2c" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d3a2c'/%3E%3Ctext x='16' y='24' font-size='22' font-family='Georgia' text-anchor='middle' fill='%23f2ead8'%3ED%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,400;1,9..144,700&family=Great+Vibes&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -237,7 +242,7 @@
     .p-meta h3 { font-family: var(--f-disp); font-size: 1.48rem; margin: 6px 0 8px; }
     .p-meta p { font-size: 0.92rem; color: var(--ink-muted); margin-bottom: 16px; }
 
-    /* Interactive Wire Lab ("Plug in the wires") */
+    /* Interactive Wire Lab ("Try it yourself") */
     .wire-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px, 5vw, 60px); align-items: center; }
     .wire-card {
       background: #12110e; color: #f2ead8;
@@ -417,6 +422,29 @@
       .rail-link, .rail-theme { writing-mode: horizontal-tb; transform: none; font-size: 0.66rem; padding: 7px 7px; white-space: nowrap; }
       body { padding-bottom: 54px; }
     }
+
+    /* Polish layer: Najdi identity */
+    .h-xl,.h-lg,.h-md{font-optical-sizing:auto;font-variation-settings:"opsz" 144;text-wrap:balance}
+    .eyebrow{font-family:var(--f-body);font-size:.95rem;letter-spacing:0;text-transform:none;font-weight:600}
+    .it-brass{font-style:normal}
+    .hero{background:radial-gradient(90% 120% at 82% 30%,#1a5c46 0%,#0d3a2c 48%,#072219 100%);color:#f2ead8;--line:rgba(242,234,216,.2);--ink-muted:rgba(242,234,216,.8);--brass:#e2c27f}
+    html[data-theme="day"] .hero .btn-cream{background:#f2ead8;color:#12110e;border-color:#f2ead8}
+    .hero .h-xl{font-size:clamp(3rem,7.4vw,6.6rem)}
+    .frame{border:0;background:none;padding:0}
+    .corner{display:none}
+    .portrait-box{border-radius:999px 999px 0 0;border:2px solid var(--brass);aspect-ratio:4/4.8}
+    /* Najdi crenellation divider */
+    .hero,#about{position:relative}
+    .hero::after,#about::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:conic-gradient(from 150deg at 50% 0,#f2ead8 60deg,transparent 0) 0 0/28px 24px repeat-x;transform:scaleY(-1)}
+    .spine:nth-child(2){background:#7b1315}.spine:nth-child(3){background:#1c1b16}
+    .spine:nth-child(4){background:#d5b678;color:#12110e}.spine:nth-child(5){background:#154e3c}
+    .spine:nth-child(4) .spine-kick{color:#5c0e10}
+    html[data-theme="day"] .spine .btn-cream{background:#f2ead8;color:#12110e;border-color:#f2ead8}
+    .spine:nth-child(4) .btn-cream,html[data-theme="day"] .spine:nth-child(4) .btn-cream{background:#12110e;color:#f2ead8;border-color:#12110e}
+    :focus-visible{outline:3px solid #d5b678;outline-offset:3px}
+    body.locked{overflow:hidden}
+    @media (max-width:640px){.hero .frame{width:min(320px,100%);margin:0 auto}}
+    @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
   </style>
 </head>
 <body>
@@ -495,7 +523,7 @@
         <div class="head-row">
           <div>
             <p class="eyebrow">Selected Archive · 2023 – 2026</p>
-            <h2 class="h-lg">Already Open.</h2>
+            <h2 class="h-lg">Selected work.</h2>
           </div>
           <div class="filters">
             <button class="filter-btn active" data-filter="all" type="button">All (12)</button>
@@ -511,7 +539,7 @@
             <article class="browser">
               <div class="chrome">
                 <span class="dots"><i></i><i></i><i></i></span>
-                <span class="url" id="pUrl">dahomz.studio/work</span>
+                <span class="url" id="pUrl">dahomz / work</span>
               </div>
               <div class="stage">
                 <img id="pImg" alt="Project preview" />
@@ -547,7 +575,7 @@
         </div>
 
         <div class="wire-card">
-          <span class="mono">FIVE MOMENTS · FOUR WIRES</span>
+          <span class="mono">4 STEPS · 4 SKILLS</span>
           <div class="wire-switches" id="wireSwitches">
             <button class="wire-btn on" data-wire="ads" type="button"><i></i> Paid Ads</button>
             <button class="wire-btn on" data-wire="design" type="button"><i></i> Design &amp; Copy</button>
@@ -571,8 +599,8 @@
     <!-- 4. BOOK-SPINE SERVICES ACCORDION -->
     <section id="services" class="section s-dark">
       <div class="container">
-        <p class="eyebrow">Capabilities · Click any spine</p>
-        <h2 class="h-lg mb">What Are We Having?</h2>
+        <p class="eyebrow">Tap a service to open it</p>
+        <h2 class="h-lg mb">What can I do for you?</h2>
         <div class="shelf" id="shelf">
           <article class="spine active">
             <button class="spine-btn" type="button" aria-expanded="true"><span>Ads &amp; Social</span></button>
@@ -710,7 +738,7 @@
       <div class="container arch-grid">
         <div class="arch-sticky">
           <p class="eyebrow dark-txt">Experience · Education · Courses</p>
-          <h2 class="h-lg dark-txt">The Paper<br />Trail.</h2>
+          <h2 class="h-lg dark-txt">Experience &amp;<br />education.</h2>
           <p class="body-d">Roles, programs, and milestones behind the work.</p>
           <a href="assets/cv.pdf" class="btn btn-dark mt" download>Download CV (PDF) &rarr;</a>
         </div>
@@ -729,7 +757,7 @@
     <section id="contact" class="section s-green">
       <div class="container contact-grid">
         <div>
-          <p class="eyebrow">The other chair is yours</p>
+          
           <h2 class="h-lg">Write Me a<br />Quick Letter.</h2>
           <p class="story-p">Fill the blanks and jump straight into WhatsApp or Email with the note ready.</p>
         </div>
@@ -764,7 +792,7 @@
         <div class="card-grid">
           <div>
             <p class="eyebrow">Until next time</p>
-            <h2 class="h-xl">Take My<br />Card.</h2>
+            <h2 class="h-xl">Save my<br />number.</h2>
             <p class="lead">Keep it handy — or turn it over for direct phone, WhatsApp, and email.</p>
             <button type="button" class="btn btn-outline mt" id="flipBtn">Turn it over ↻</button>
           </div>
@@ -786,7 +814,7 @@
                   <a href="tel:+966510103404">+966 510103404</a>
                   <a href="mailto:dahomz4adz@gmail.com">dahomz4adz@gmail.com</a>
                   <a href="https://wa.me/966510103404" target="_blank" rel="noopener">WhatsApp ↗</a>
-                  <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
+                  
                 </div>
                 <button type="button" class="copy-btn" id="copyBtn">Copy email address</button>
               </div>
@@ -798,7 +826,7 @@
           <div class="foot-links">
             <a href="mailto:dahomz4adz@gmail.com">Email</a>
             <a href="https://wa.me/966510103404" target="_blank" rel="noopener">WhatsApp</a>
-            <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+            
             <a href="assets/cv.pdf" download>CV (PDF)</a>
           </div>
           <span>&copy; 2026 Dahomz · Abdulrahman Khalid</span>
@@ -810,7 +838,7 @@
   <!-- Modal -->
   <div class="modal-bg" id="modal" hidden>
     <div class="modal" role="dialog" aria-modal="true">
-      <button class="modal-x" id="modalClose" type="button">&times;</button>
+      <button class="modal-x" id="modalClose" type="button" aria-label="Close">&times;</button>
       <div class="modal-media">
         <img id="mImg" alt="Project detail" />
         <div class="modal-art" id="mArt"></div>
@@ -831,27 +859,28 @@
     const WA = '966510103404';
 
     const PROJECTS = [
-      { id:'origin', title:'Origin of Meat', ar:'أصل اللحوم', cat:'client', label:'Client Campaign · Social Media', year:'2025', badge:'CAMPAIGN · 6 POSTS', bg:'linear-gradient(135deg,#0d3a2c 0%,#1f634b 58%,#090907 100%)', url:'dahomz.studio/origin-of-meat', img:'assets/work/origin-1.jpg', gal:['assets/work/origin-1.jpg','assets/work/origin-2.jpg','assets/work/origin-3.jpg','assets/work/origin-4.jpg','assets/work/origin-5.jpg','assets/work/origin-6.jpg'], desc:'Full series of Arabic e-commerce promotional offers and brand storytelling visuals crafted for Origin of Meat (أصل اللحوم).', tags:['Social Media','Offer Creatives','Arabic Type','Photoshop'] },
-      { id:'ice', title:'ICE CUBE Store & SEO', ar:'متجر ICE CUBE', cat:'client', label:'SEO · E-Commerce', year:'2026', badge:'E-COMMERCE & SEO', bg:'linear-gradient(135deg,#122940 0%,#205375 60%,#090907 100%)', url:'dahomz.studio/ice-cube', img:'assets/work/ice-cube.jpg', gal:[], desc:'SEO Specialist & web content manager for ICE CUBE website and online store — growing search visibility and product pages.', tags:['SEO','E-Commerce','Web Content','Al-Qareb Al-Sagheer'] },
-      { id:'jj', title:'JACK & JONES Content', ar:'محتوى متجر JACK & JONES', cat:'client', label:'Web Content · Campaigns', year:'2026', badge:'WEB & PAID SOCIAL', bg:'linear-gradient(135deg,#211f1b 0%,#3c352d 60%,#090907 100%)', url:'dahomz.studio/jack-and-jones', img:'assets/work/jack-jones.jpg', gal:[], desc:'Managed website content while supporting Meta, TikTok & Snapchat campaigns and brand representation.', tags:['Web Content','Salla & Shopify','Paid Ads'] },
-      { id:'cvs', title:'150+ Custom CVs', ar:'تصميم أكثر من 150 سيرة ذاتية', cat:'client', label:'Freelance · Personal Branding', year:'2023–26', badge:'150+ DELIVERED', bg:'linear-gradient(135deg,#7b1315 0%,#440a0b 62%,#090907 100%)', url:'dahomz.studio/cv-studio', img:'assets/work/cvs.jpg', gal:[], desc:'Designed and structured over 150 tailored CVs, portfolios & presentations helping clients land interviews.', tags:['CV Design','Copywriting','Presentations'] },
-      { id:'bab', title:'Bab Al-Shahbaa', ar:'ملحمة ساحة باب الشهباء', cat:'branding', label:'Logo & Identity', year:'Logo', badge:'MONOCHROME EMBLEM', bg:'linear-gradient(135deg,#22201d 0%,#0b0b09 100%)', url:'dahomz.studio/logos/bab-alshahbaa', img:'assets/logos/bab-alshahbaa.png', gal:[], desc:'Heritage butcher shop emblem combining crossed cleavers, ribbon framing & custom Arabic calligraphy.', tags:['Logo Design','Calligraphy','Illustrator'] },
-      { id:'marhama', title:'Marhama Private Ltd.', ar:'شركة مرحمة الخاصة المحدودة', cat:'branding', label:'Corporate Logo', year:'Logo', badge:'CORPORATE MARK', bg:'linear-gradient(135deg,#183a5c 0%,#0d3a2c 100%)', url:'dahomz.studio/logos/marhama', img:'assets/logos/marhama.png', gal:[], desc:'Geometric layered diamond identity pairing clean Arabic & English corporate wordmarks.', tags:['Corporate Identity','Bilingual Logo'] },
-      { id:'kabsa', title:'Kabsa Hashem', ar:'كبسة هاشم', cat:'branding', label:'Restaurant Logo', year:'Logo', badge:'F&B WORDMARK', bg:'linear-gradient(135deg,#145c2c 0%,#0a2915 100%)', url:'dahomz.studio/logos/kabsa-hashem', img:'assets/logos/kabsa-hashem.png', gal:[], desc:'Bold green Arabic wordmark integrating a steaming dome pot silhouette directly into the lettering.', tags:['F&B Branding','Arabic Type'] },
-      { id:'zekra', title:'Sandooq Zekra', ar:'مؤسسة صندوق ذكرى للتجارة', cat:'branding', label:'Brand Mark', year:'Logo', badge:'RETAIL IDENTITY', bg:'linear-gradient(135deg,#8b1c1f 0%,#3d0c0e 100%)', url:'dahomz.studio/logos/sandooq-zekra', img:'assets/logos/sandooq-zekra.png', gal:[], desc:'Minimal crimson gift-box mark symbolizing memorable gifting and retail identity.', tags:['Retail Logo','Vector Mark'] },
-      { id:'mx', title:'MX Car Rental', ar:'مكس لتأجير السيارات', cat:'branding', label:'Mobility Logo', year:'Logo', badge:'AUTOMOTIVE MARK', bg:'linear-gradient(135deg,#5c3d0e 0%,#16130f 100%)', url:'dahomz.studio/logos/mx-cars', img:'assets/logos/mx-cars.png', gal:[], desc:'Dynamic speedometer arc woven into Arabic lettering for a modern car rental brand.', tags:['Automotive','Bilingual Logo'] },
-      { id:'amwaj', title:'Amwaj Naqi', ar:'أمواج نقي', cat:'branding', label:'Beverage Logo', year:'Logo', badge:'WATER BRAND', bg:'linear-gradient(135deg,#0d4b7a 0%,#092238 100%)', url:'dahomz.studio/logos/amwaj-naqi', img:'assets/logos/amwaj-naqi.png', gal:[], desc:'Fresh blue water-splash emblem crafted for a purified water brand.', tags:['Beverage','Illustration'] },
-      { id:'teeb', title:'Teeb Al-Aseel', ar:'طيب الأصيل', cat:'branding', label:'Perfume Logo', year:'Logo', badge:'LUXURY FRAGRANCE', bg:'linear-gradient(135deg,#2c2925 0%,#090908 100%)', url:'dahomz.studio/logos/teeb-alaseel', img:'assets/logos/teeb-alaseel.png', gal:[], desc:'Ornate silver perfume-bottle emblem set on deep charcoal for a refined fragrance house.', tags:['Luxury Identity','Ornamentation'] },
-      { id:'fun', title:'For Fun :) Posters', ar:'تصاميم وتجارب بصرية — 10 بوسترات', cat:'fun', label:'10 Concept Ads', year:'Archive', badge:'PLAYGROUND · 10', bg:'linear-gradient(135deg,#7b1315 0%,#0d3a2c 58%,#090907 100%)', url:'dahomz.studio/for-fun', img:'assets/fun/albaik.jpg', gal:['assets/fun/creed.jpg','assets/fun/worldcup-2022.jpg','assets/fun/switz.jpg','assets/fun/lusine.jpg','assets/fun/albaik.jpg','assets/fun/dicaprio.jpg','assets/fun/mass-gainer.jpg','assets/fun/porsche-911.jpg','assets/fun/nada-protein.jpg','assets/fun/broasted.jpg'], desc:'10 self-initiated ads & movie posters: Creed, World Cup 2022, Switz, L’usine, AlBaik, DiCaprio, Mass Gainer, Porsche 911 GT3 RS, Nada Protein & Al Qandeel Al Dahabi Broasted.', tags:['Manipulation','Concept Ads','Poster Art','Photoshop'] }
+      { id:'origin', title:'Origin of Meat', ar:'أصل اللحوم', cat:'client', label:'Client Campaign · Social Media', year:'2025', badge:'CAMPAIGN · 6 POSTS', bg:'linear-gradient(135deg,#0d3a2c 0%,#1f634b 58%,#090907 100%)', url:'dahomz / origin-of-meat', img:'assets/work/origin-1.jpg', gal:['assets/work/origin-1.jpg','assets/work/origin-2.jpg','assets/work/origin-3.jpg','assets/work/origin-4.jpg','assets/work/origin-5.jpg','assets/work/origin-6.jpg'], desc:'Full series of Arabic e-commerce promotional offers and brand storytelling visuals crafted for Origin of Meat (أصل اللحوم).', tags:['Social Media','Offer Creatives','Arabic Type','Photoshop'] },
+      { id:'ice', title:'ICE CUBE Store & SEO', ar:'متجر ICE CUBE', cat:'client', label:'SEO · E-Commerce', year:'2026', badge:'E-COMMERCE & SEO', bg:'linear-gradient(135deg,#122940 0%,#205375 60%,#090907 100%)', url:'dahomz / ice-cube', img:'assets/work/ice-cube.jpg', gal:[], desc:'SEO Specialist & web content manager for ICE CUBE website and online store — growing search visibility and product pages.', tags:['SEO','E-Commerce','Web Content','Al-Qareb Al-Sagheer'] },
+      { id:'jj', title:'JACK & JONES Content', ar:'محتوى متجر JACK & JONES', cat:'client', label:'Web Content · Campaigns', year:'2026', badge:'WEB & PAID SOCIAL', bg:'linear-gradient(135deg,#211f1b 0%,#3c352d 60%,#090907 100%)', url:'dahomz / jack-and-jones', img:'assets/work/jack-jones.jpg', gal:[], desc:'Managed website content while supporting Meta, TikTok & Snapchat campaigns and brand representation.', tags:['Web Content','Salla & Shopify','Paid Ads'] },
+      { id:'cvs', title:'150+ Custom CVs', ar:'تصميم أكثر من 150 سيرة ذاتية', cat:'client', label:'Freelance · Personal Branding', year:'2023–26', badge:'150+ DELIVERED', bg:'linear-gradient(135deg,#7b1315 0%,#440a0b 62%,#090907 100%)', url:'dahomz / cv-studio', img:'assets/work/cvs.jpg', gal:[], desc:'Designed and structured over 150 tailored CVs, portfolios & presentations helping clients land interviews.', tags:['CV Design','Copywriting','Presentations'] },
+      { id:'bab', title:'Bab Al-Shahbaa', ar:'ملحمة ساحة باب الشهباء', cat:'branding', label:'Logo & Identity', year:'Logo', badge:'MONOCHROME EMBLEM', bg:'linear-gradient(135deg,#22201d 0%,#0b0b09 100%)', url:'dahomz / logos/bab-alshahbaa', img:'assets/logos/bab-alshahbaa.png', gal:[], desc:'Heritage butcher shop emblem combining crossed cleavers, ribbon framing & custom Arabic calligraphy.', tags:['Logo Design','Calligraphy','Illustrator'] },
+      { id:'marhama', title:'Marhama Private Ltd.', ar:'شركة مرحمة الخاصة المحدودة', cat:'branding', label:'Corporate Logo', year:'Logo', badge:'CORPORATE MARK', bg:'linear-gradient(135deg,#183a5c 0%,#0d3a2c 100%)', url:'dahomz / logos/marhama', img:'assets/logos/marhama.png', gal:[], desc:'Geometric layered diamond identity pairing clean Arabic & English corporate wordmarks.', tags:['Corporate Identity','Bilingual Logo'] },
+      { id:'kabsa', title:'Kabsa Hashem', ar:'كبسة هاشم', cat:'branding', label:'Restaurant Logo', year:'Logo', badge:'F&B WORDMARK', bg:'linear-gradient(135deg,#145c2c 0%,#0a2915 100%)', url:'dahomz / logos/kabsa-hashem', img:'assets/logos/kabsa-hashem.png', gal:[], desc:'Bold green Arabic wordmark integrating a steaming dome pot silhouette directly into the lettering.', tags:['F&B Branding','Arabic Type'] },
+      { id:'zekra', title:'Sandooq Zekra', ar:'مؤسسة صندوق ذكرى للتجارة', cat:'branding', label:'Brand Mark', year:'Logo', badge:'RETAIL IDENTITY', bg:'linear-gradient(135deg,#8b1c1f 0%,#3d0c0e 100%)', url:'dahomz / logos/sandooq-zekra', img:'assets/logos/sandooq-zekra.png', gal:[], desc:'Minimal crimson gift-box mark symbolizing memorable gifting and retail identity.', tags:['Retail Logo','Vector Mark'] },
+      { id:'mx', title:'MX Car Rental', ar:'مكس لتأجير السيارات', cat:'branding', label:'Mobility Logo', year:'Logo', badge:'AUTOMOTIVE MARK', bg:'linear-gradient(135deg,#5c3d0e 0%,#16130f 100%)', url:'dahomz / logos/mx-cars', img:'assets/logos/mx-cars.png', gal:[], desc:'Dynamic speedometer arc woven into Arabic lettering for a modern car rental brand.', tags:['Automotive','Bilingual Logo'] },
+      { id:'amwaj', title:'Amwaj Naqi', ar:'أمواج نقي', cat:'branding', label:'Beverage Logo', year:'Logo', badge:'WATER BRAND', bg:'linear-gradient(135deg,#0d4b7a 0%,#092238 100%)', url:'dahomz / logos/amwaj-naqi', img:'assets/logos/amwaj-naqi.png', gal:[], desc:'Fresh blue water-splash emblem crafted for a purified water brand.', tags:['Beverage','Illustration'] },
+      { id:'teeb', title:'Teeb Al-Aseel', ar:'طيب الأصيل', cat:'branding', label:'Perfume Logo', year:'Logo', badge:'LUXURY FRAGRANCE', bg:'linear-gradient(135deg,#2c2925 0%,#090908 100%)', url:'dahomz / logos/teeb-alaseel', img:'assets/logos/teeb-alaseel.png', gal:[], desc:'Ornate silver perfume-bottle emblem set on deep charcoal for a refined fragrance house.', tags:['Luxury Identity','Ornamentation'] },
+      { id:'fun', title:'For Fun :) Posters', ar:'تصاميم وتجارب بصرية — 10 بوسترات', cat:'fun', label:'10 Concept Ads', year:'Archive', badge:'PLAYGROUND · 10', bg:'linear-gradient(135deg,#7b1315 0%,#0d3a2c 58%,#090907 100%)', url:'dahomz / for-fun', img:'assets/fun/albaik.jpg', gal:['assets/fun/creed.jpg','assets/fun/worldcup-2022.jpg','assets/fun/switz.jpg','assets/fun/lusine.jpg','assets/fun/albaik.jpg','assets/fun/dicaprio.jpg','assets/fun/mass-gainer.jpg','assets/fun/porsche-911.jpg','assets/fun/nada-protein.jpg','assets/fun/broasted.jpg'], desc:'10 self-initiated ads & movie posters: Creed, World Cup 2022, Switz, L’usine, AlBaik, DiCaprio, Mass Gainer, Porsche 911 GT3 RS, Nada Protein & Al Qandeel Al Dahabi Broasted.', tags:['Manipulation','Concept Ads','Poster Art','Photoshop'] }
     ];
 
     function smartImg(imgEl, artEl, src) {
+      imgEl.dataset.want = src || '';
       imgEl.style.display = 'none';
       artEl.style.display = 'flex';
       if (!src) return;
       const probe = new Image();
       probe.onload = () => {
-        if (probe.naturalWidth > 0) {
+        if (imgEl.dataset.want === src && probe.naturalWidth > 0) {
           imgEl.src = src;
           imgEl.style.display = 'block';
           artEl.style.display = 'none';
@@ -908,6 +937,7 @@
 
     // Modal
     const modal = document.getElementById('modal');
+    let lastFocus;
     function openModal(p) {
       document.getElementById('mCat').textContent = `${p.label} · ${p.year}`;
       document.getElementById('mTitle').textContent = p.title;
@@ -929,9 +959,12 @@
         t.src = src;
         gal.appendChild(t);
       });
+      lastFocus = document.activeElement;
       modal.hidden = false;
+      document.body.classList.add('locked');
+      document.getElementById('modalClose').focus();
     }
-    const closeModal = () => { modal.hidden = true; };
+    const closeModal = () => { modal.hidden = true; document.body.classList.remove('locked'); if (lastFocus) lastFocus.focus({ preventScroll: true }); };
     document.getElementById('openModalBtn').onclick = () => openModal(current);
     document.getElementById('modalClose').onclick = closeModal;
     document.getElementById('mCta').onclick = closeModal;
